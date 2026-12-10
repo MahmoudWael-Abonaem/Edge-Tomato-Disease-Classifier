@@ -1,0 +1,39 @@
+paths:
+  data_dir: data/dataset_150x150
+  test_dir: data/dataset_150x150/test
+  models_dir: models
+  pytorch_model: models/mobilenetv3_tomato_150x150.pth
+  onnx_model: models/mobilenetv3_tomato_150x150.onnx
+  openvino_model: models/mobilenetv3_tomato_150x150.xml
+
+dataset:
+  kaggle_slug: nexuswho/tomatofruits
+  source_subdir: Two Classes
+  img_size: 150
+  near_dup_threshold: 0.0
+  seed: 42
+  positive_class: Diseased
+  class_map:
+    Healthy: Healthy
+    Reject: Diseased
+
+training:
+  batch_size: 32
+  epochs_stage1: 5
+  epochs_stage2: 20
+  freeze_until: 8
+  lr_stage1: 0.001
+  lr_backbone: 0.0001
+  lr_head: 0.0005
+  weight_decay: 0.01
+  dropout: 0.2
+  seed: 42
+
+inference:
+  warmup_runs: 10
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+
+mlflow:
+  db_path: mlflow.db
+  experiment_name: Tomato_MobileNet_Classification

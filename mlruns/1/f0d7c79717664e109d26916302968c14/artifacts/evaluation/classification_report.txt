@@ -1,0 +1,14 @@
+Test Set Classification Report
+======================================
+              precision    recall  f1-score   support
+
+    Diseased     0.7168    0.8182    0.7642        99
+     Healthy     0.8487    0.7594    0.8016       133
+
+    accuracy                         0.7845       232
+   macro avg     0.7828    0.7888    0.7829       232
+weighted avg     0.7924    0.7845    0.7856       232
+
+Confusion Matrix (rows=true, cols=pred, order=['Diseased', 'Healthy']):
+[[ 81  18]
+ [ 32 101]]
